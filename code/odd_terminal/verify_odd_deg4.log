@@ -1,0 +1,6 @@
+n=5 states=32 bijective=True inversions=237 sign=-1
+cycle length -> count {32: 1}
+orbit 0 3 8 23 21 9 29 10 11 25 17 1 13 14 26 2 30 24 31 22 27 20 7 16 15 18 19 5 12 6 28 4 0
+essential inputs by output [[1, 2, 3, 4], [0, 2, 3, 4], [0, 1, 3, 4], [0, 1, 2, 4], [0, 1, 2, 3]]
+max in-degree 4 self-loops []
+PASS

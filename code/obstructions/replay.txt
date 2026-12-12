@@ -1,0 +1,8 @@
+clock_lift 30 lines OK
+splice 36 lines OK
+cells 10 lines OK
+transfer 24 lines OK
+pump 27 lines OK
+check_periods 2 lines OK
+phase 90 lines OK
+All logs and period certificates reproduced.

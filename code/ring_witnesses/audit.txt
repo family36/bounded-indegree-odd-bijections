@@ -1,0 +1,9 @@
+cells 1 singular, even, odd [1, 1, 1]
+cells 2 singular, even, odd [2, 5, 2]
+cells 3 singular, even, odd [4, 19, 4]
+cells 4 singular, even, odd [8, 65, 8]
+cells 5 singular, even, odd [16, 211, 16]
+one selector per edge n=6 bij=True cycles=49 longest=8 odd=True Hamiltonian=False degree=5 loops=6
+one selector per edge n=9 bij=True cycles=359 longest=6 odd=True Hamiltonian=False degree=5 loops=9
+one selector per edge n=12 bij=True cycles=2571 longest=9 odd=True Hamiltonian=False degree=5 loops=12
+All checks passed.

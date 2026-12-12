@@ -1,0 +1,3 @@
+direct {'response_triples': 6720, 'output_orbits': 140} rowwise feasible 0 hits 0
+grids 288 profiles 12544 relative pairs 18816
+split pair {'has_triangle': 1792, 'transitions': 332288, 'relative_orbits': 1186} rowwise feasible 0 hits 0

@@ -1,0 +1,36 @@
+n=4 modulus=0x13 a=0 exponents=8 bij=True cycle=16 degree=4 minimum_full_rows=1
+n=4 modulus=0x13 a=1 exponents=8 bij=True cycle=16 degree=4 minimum_full_rows=1
+n=4 modulus=0x13 a=2 exponents=8 bij=True cycle=16 degree=4 minimum_full_rows=1
+last chart n=4 bij=True cycles=1 max=16 H=True degree=4 loops=[0, 1, 2, 3] inputs(hex)=f,f,f,f
+n=5 modulus=0x25 a=0 exponents=30 bij=True cycle=32 degree=5 minimum_full_rows=1
+n=5 modulus=0x25 a=1 exponents=30 bij=True cycle=32 degree=5 minimum_full_rows=1
+n=5 modulus=0x25 a=2 exponents=30 bij=True cycle=32 degree=5 minimum_full_rows=1
+last chart n=5 bij=True cycles=1 max=32 H=True degree=5 loops=[0, 1, 2, 3, 4] inputs(hex)=1f,1f,1f,1f,1f
+n=6 modulus=0x43 a=0 exponents=36 bij=True cycle=64 degree=6 minimum_full_rows=1
+n=6 modulus=0x43 a=1 exponents=36 bij=True cycle=64 degree=6 minimum_full_rows=1
+n=6 modulus=0x43 a=2 exponents=36 bij=True cycle=64 degree=6 minimum_full_rows=1
+last chart n=6 bij=True cycles=1 max=64 H=True degree=6 loops=[0, 1, 2, 3, 4, 5] inputs(hex)=3f,3f,3f,3f,3f,3f
+n=7 modulus=0x83 a=0 exponents=126 bij=True cycle=128 degree=7 minimum_full_rows=1
+n=7 modulus=0x83 a=1 exponents=126 bij=True cycle=128 degree=7 minimum_full_rows=1
+n=7 modulus=0x83 a=2 exponents=126 bij=True cycle=128 degree=7 minimum_full_rows=1
+last chart n=7 bij=True cycles=1 max=128 H=True degree=7 loops=[0, 1, 2, 3, 4, 5, 6] inputs(hex)=7f,7f,7f,7f,7f,7f,7f
+n=8 modulus=0x11d a=0 exponents=128 bij=True cycle=256 degree=8 minimum_full_rows=1
+n=8 modulus=0x11d a=1 exponents=128 bij=True cycle=256 degree=8 minimum_full_rows=1
+n=8 modulus=0x11d a=2 exponents=128 bij=True cycle=256 degree=8 minimum_full_rows=1
+last chart n=8 bij=True cycles=1 max=256 H=True degree=8 loops=[0, 1, 2, 3, 4, 5, 6, 7] inputs(hex)=ff,ff,ff,ff,ff,ff,ff,ff
+n=9 modulus=0x211 a=0 exponents=432 bij=True cycle=512 degree=9 minimum_full_rows=1
+n=9 modulus=0x211 a=1 exponents=432 bij=True cycle=512 degree=9 minimum_full_rows=1
+n=9 modulus=0x211 a=2 exponents=432 bij=True cycle=512 degree=9 minimum_full_rows=1
+last chart n=9 bij=True cycles=1 max=512 H=True degree=9 loops=[0, 1, 2, 3, 4, 5, 6, 7, 8] inputs(hex)=1ff,1ff,1ff,1ff,1ff,1ff,1ff,1ff,1ff
+n=10 modulus=0x409 a=0 exponents=600 bij=True cycle=1024 degree=10 minimum_full_rows=1
+n=10 modulus=0x409 a=1 exponents=600 bij=True cycle=1024 degree=10 minimum_full_rows=1
+n=10 modulus=0x409 a=2 exponents=600 bij=True cycle=1024 degree=10 minimum_full_rows=1
+last chart n=10 bij=True cycles=1 max=1024 H=True degree=10 loops=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] inputs(hex)=3ff,3ff,3ff,3ff,3ff,3ff,3ff,3ff,3ff,3ff
+n=11 modulus=0x805 a=0 exponents=1936 bij=True cycle=2048 degree=11 minimum_full_rows=1
+n=11 modulus=0x805 a=1 exponents=1936 bij=True cycle=2048 degree=11 minimum_full_rows=1
+n=11 modulus=0x805 a=2 exponents=1936 bij=True cycle=2048 degree=11 minimum_full_rows=1
+last chart n=11 bij=True cycles=1 max=2048 H=True degree=11 loops=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] inputs(hex)=7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff
+n=12 modulus=0x1053 a=0 exponents=1728 bij=True cycle=4096 degree=12 minimum_full_rows=1
+n=12 modulus=0x1053 a=1 exponents=1728 bij=True cycle=4096 degree=12 minimum_full_rows=1
+n=12 modulus=0x1053 a=2 exponents=1728 bij=True cycle=4096 degree=12 minimum_full_rows=1
+last chart n=12 bij=True cycles=1 max=4096 H=True degree=12 loops=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] inputs(hex)=fff,fff,fff,fff,fff,fff,fff,fff,fff,fff,fff,fff

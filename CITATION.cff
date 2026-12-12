@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this research or software, please cite it as below."
+title: "Odd bijections of bounded in-degree and Hamiltonian Boolean automata networks"
+authors:
+  - family-names: Yamamoto
+    given-names: Keita
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/family36/bounded-indegree-odd-bijections"
+license: [MIT, CC-BY-4.0]
+keywords:
+  - Boolean networks
+  - automata networks
+  - interaction graphs
+  - bounded in-degree
+  - odd permutations
+  - Hamiltonian cycles
+  - Walsh spectrum
+  - Lean 4
+abstract: >-
+  Every bijective Boolean automata network of maximum in-degree at most 3 on
+  {0,1}^n (n >= 4) is even, giving d_min(n,2) >= 4. We prove that eventual
+  evenness fails at degree 4: every even n >= 4 admits an odd bijection of
+  exact in-degree 4, and every odd n >= 5 admits one of in-degree 5.
+  Post-composing with bit permutations and XORs yields verified single-cycle
+  networks for all 4 <= n <= 18, establishing d_min(n,2) = 4 for even n <= 18.
+  We also prove an exponential Walsh sparsity lower bound for any modular orbit
+  decoder at fixed degree, together with skew-product and finite-field chart
+  obstructions, and formalize the main general-n theorems in Lean 4.

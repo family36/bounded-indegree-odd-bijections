@@ -1,0 +1,90 @@
+R1 n=4 bij=True cycles=1 max=16 H=True degree=4 loops=[0, 1, 2, 3] inputs(hex)=f,f,f,f
+rank free [0] base 2 nonconstant Walsh 15 slice 1 1 mod degrees [3, 3, 3, 4]
+lift free [0] base 0 nonconstant Walsh 15 slice 1 1 mod degrees [3, 3, 3, 4]
+Gray n=4 bij=True cycles=1 max=16 H=True degree=4 loops=[1, 2, 3] inputs(hex)=e,f,f,f
+rank free [0] base 8 nonconstant Walsh 4 slice 1 1 mod degrees [1, 2, 3, 4]
+lift free [0] base 0 nonconstant Walsh 14 slice 1 1 mod degrees [1, 2, 3, 4]
+R1 n=5 bij=True cycles=1 max=32 H=True degree=5 loops=[0, 1, 2] inputs(hex)=f,1f,1f,10,f
+rank free [0] base 12 nonconstant Walsh 31 slice 1 1 mod degrees [4, 4, 5, 5, 5]
+lift free [0] base 0 nonconstant Walsh 31 slice 1 1 mod degrees [4, 4, 5, 5, 5]
+Gray n=5 bij=True cycles=1 max=32 H=True degree=5 loops=[1, 2, 3, 4] inputs(hex)=1e,1f,1f,1f,1f
+rank free [0] base 16 nonconstant Walsh 5 slice 1 1 mod degrees [1, 2, 3, 4, 5]
+lift free [0] base 0 nonconstant Walsh 26 slice 1 1 mod degrees [1, 2, 3, 4, 5]
+R1 n=6 bij=True cycles=1 max=64 H=True degree=4 loops=[0, 1, 2, 4] inputs(hex)=f,33,3c,33,3c,f
+rank free [0] base 8 nonconstant Walsh 62 slice 1 1 mod degrees [5, 5, 6, 6, 6, 6]
+lift free [0] base 4 nonconstant Walsh 63 slice 1 1 mod degrees [5, 5, 6, 6, 6, 6]
+Gray n=6 bij=True cycles=1 max=64 H=True degree=6 loops=[1, 2, 3, 4, 5] inputs(hex)=3e,3f,3f,3f,3f,3f
+rank free [0] base 32 nonconstant Walsh 6 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6]
+lift free [0] base 0 nonconstant Walsh 63 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6]
+R1 n=7 bij=True cycles=1 max=128 H=True degree=5 loops=[1, 2, 4, 6] inputs(hex)=3c,73,f,40,3c,f,73
+rank free [2, 6] base 50 nonconstant Walsh 127 slice 3 3 mod degrees [6, 7, 7, 7, 7, 7, 7]
+lift free [2, 6] base 2 nonconstant Walsh 127 slice 3 3 mod degrees [6, 7, 7, 7, 7, 7, 7]
+Gray n=7 bij=True cycles=1 max=128 H=True degree=7 loops=[1, 2, 3, 4, 5, 6] inputs(hex)=7e,7f,7f,7f,7f,7f,7f
+rank free [0] base 64 nonconstant Walsh 7 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7]
+lift free [0] base 0 nonconstant Walsh 127 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7]
+R1 n=8 bij=True cycles=1 max=256 H=True degree=4 loops=[2, 4, 7] inputs(hex)=3c,f0,f,c3,3c,c3,f,f0
+rank free [0, 4] base 46 nonconstant Walsh 254 slice 3 3 mod degrees [7, 7, 8, 8, 8, 8, 8, 8]
+lift free [0, 4] base 2 nonconstant Walsh 255 slice 3 3 mod degrees [7, 7, 8, 8, 8, 8, 8, 8]
+Gray n=8 bij=True cycles=1 max=256 H=True degree=8 loops=[1, 2, 3, 4, 5, 6, 7] inputs(hex)=fe,ff,ff,ff,ff,ff,ff,ff
+rank free [0] base 128 nonconstant Walsh 8 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8]
+lift free [0] base 0 nonconstant Walsh 255 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8]
+R1 n=9 bij=True cycles=1 max=512 H=True degree=5 loops=[2, 4, 7] inputs(hex)=3c,f0,f,1c3,3c,100,f,1c3,f0
+rank free [0, 4] base 326 nonconstant Walsh 510 slice 3 3 mod degrees [8, 8, 9, 9, 9, 9, 9, 9, 9]
+lift free [0, 4] base 2 nonconstant Walsh 511 slice 3 3 mod degrees [8, 8, 9, 9, 9, 9, 9, 9, 9]
+Gray n=9 bij=True cycles=1 max=512 H=True degree=9 loops=[1, 2, 3, 4, 5, 6, 7, 8] inputs(hex)=1fe,1ff,1ff,1ff,1ff,1ff,1ff,1ff,1ff
+rank free [0] base 256 nonconstant Walsh 9 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9]
+lift free [0] base 0 nonconstant Walsh 454 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9]
+R1 n=10 bij=True cycles=1 max=1024 H=True degree=4 loops=[0, 5, 9] inputs(hex)=f,3c0,303,f0,3c0,f0,3c,f,3c,303
+rank free [0, 4] base 962 nonconstant Walsh 1023 slice 3 3 mod degrees [9, 9, 10, 10, 10, 10, 10, 10, 10, 10]
+lift free [0, 4] base 8 nonconstant Walsh 1023 slice 3 3 mod degrees [9, 9, 10, 10, 10, 10, 10, 10, 10, 10]
+Gray n=10 bij=True cycles=1 max=1024 H=True degree=10 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9] inputs(hex)=3fe,3ff,3ff,3ff,3ff,3ff,3ff,3ff,3ff,3ff
+rank free [0] base 512 nonconstant Walsh 10 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+lift free [0] base 0 nonconstant Walsh 967 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+R1 n=11 bij=True cycles=1 max=2048 H=True degree=5 loops=[0, 2, 3, 9] inputs(hex)=703,f0,f,3c,3c0,f,703,3c,400,3c0,f0
+rank free [2, 6, 10] base 690 nonconstant Walsh 2047 slice 7 7 mod degrees [10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+lift free [2, 6, 10] base 0 nonconstant Walsh 2047 slice 7 7 mod degrees [10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+Gray n=11 bij=True cycles=1 max=2048 H=True degree=11 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10] inputs(hex)=7fe,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff,7ff
+rank free [0] base 1024 nonconstant Walsh 11 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+lift free [0] base 0 nonconstant Walsh 2047 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+R1 n=12 bij=True cycles=1 max=4096 H=True degree=4 loops=[0, 2, 3, 9] inputs(hex)=c03,f0,f,3c,3c0,f,f00,3c,c03,f00,3c0,f0
+rank free [0, 4, 8] base 2734 nonconstant Walsh 4095 slice 7 7 mod degrees [11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+lift free [0, 4, 8] base 0 nonconstant Walsh 4095 slice 7 7 mod degrees [11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+Gray n=12 bij=True cycles=1 max=4096 H=True degree=12 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] inputs(hex)=ffe,fff,fff,fff,fff,fff,fff,fff,fff,fff,fff,fff
+rank free [0] base 2048 nonconstant Walsh 12 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+lift free [0] base 0 nonconstant Walsh 4095 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+R1 n=13 bij=True cycles=1 max=8192 H=True degree=5 loops=[0, 4, 9, 11] inputs(hex)=1c03,f00,1000,f0,3c,f,3c,f,f0,3c0,3c0,1c03,f00
+rank free [0, 4, 8] base 3264 nonconstant Walsh 8191 slice 7 7 mod degrees [12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+lift free [0, 4, 8] base 0 nonconstant Walsh 8191 slice 7 7 mod degrees [12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+Gray n=13 bij=True cycles=1 max=8192 H=True degree=13 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] inputs(hex)=1ffe,1fff,1fff,1fff,1fff,1fff,1fff,1fff,1fff,1fff,1fff,1fff,1fff
+rank free [0] base 4096 nonconstant Walsh 13 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+lift free [0] base 0 nonconstant Walsh 8191 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+R1 n=14 bij=True cycles=1 max=16384 H=True degree=4 loops=[1, 6, 9] inputs(hex)=3c0,3003,f0,3c00,3003,f,f0,f00,3c00,3c0,3c,f,3c,f00
+rank free [0, 4, 8] base 4748 nonconstant Walsh 16383 slice 7 7 mod degrees [13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14]
+lift free [0, 4, 8] base 0 nonconstant Walsh 16383 slice 7 7 mod degrees [13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14]
+Gray n=14 bij=True cycles=1 max=16384 H=True degree=14 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] inputs(hex)=3ffe,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff,3fff
+rank free [0] base 8192 nonconstant Walsh 14 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+lift free [0] base 0 nonconstant Walsh 14725 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+R1 n=15 bij=True cycles=1 max=32768 H=True degree=5 loops=[1, 5, 6, 8, 12] inputs(hex)=3c00,7003,f0,4000,3c0,3c,f0,f,f00,7003,3c,3c0,3c00,f,f00
+rank free [2, 6, 10, 14] base 2306 nonconstant Walsh 32767 slice 15 15 mod degrees [14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+lift free [2, 6, 10, 14] base 0 nonconstant Walsh 32767 slice 15 15 mod degrees [14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+Gray n=15 bij=True cycles=1 max=32768 H=True degree=15 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] inputs(hex)=7ffe,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff,7fff
+rank free [0] base 16384 nonconstant Walsh 15 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+lift free [0] base 0 nonconstant Walsh 31999 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+R1 n=16 bij=True cycles=1 max=65536 H=True degree=4 loops=[4, 7, 10, 13] inputs(hex)=f000,3c0,f00,f000,3c,3c0,c003,f0,f,3c,3c00,c003,f0,3c00,f,f00
+rank free [0, 4, 8, 12] base 43684 nonconstant Walsh 65535 slice 15 15 mod degrees [15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+lift free [0, 4, 8, 12] base 2 nonconstant Walsh 65535 slice 15 15 mod degrees [15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+Gray n=16 bij=True cycles=1 max=65536 H=True degree=16 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] inputs(hex)=fffe,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff,ffff
+rank free [0] base 32768 nonconstant Walsh 16 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+lift free [0] base 0 nonconstant Walsh 65535 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+R1 n=17 bij=True cycles=1 max=131072 H=True degree=5 loops=[3, 4, 13] inputs(hex)=3c0,f00,10000,3c,f0,1c003,f00,f,f,3c00,f000,3c,1c003,3c00,3c0,f0,f000
+rank free [0, 4, 8, 12] base 49794 nonconstant Walsh 131071 slice 15 15 mod degrees [16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]
+lift free [0, 4, 8, 12] base 0 nonconstant Walsh 131071 slice 15 15 mod degrees [16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17]
+Gray n=17 bij=True cycles=1 max=131072 H=True degree=17 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] inputs(hex)=1fffe,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff,1ffff
+rank free [0] base 65536 nonconstant Walsh 17 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+lift free [0] base 0 nonconstant Walsh 131071 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+R1 n=18 bij=True cycles=1 max=262144 H=True degree=4 loops=[2, 12, 13, 14] inputs(hex)=3c000,f00,f,3c0,3c0,f00,f,30003,30003,3c00,3c000,3c,3c00,f000,f000,f0,f0,3c
+rank free [0, 4, 8, 12] base 90732 nonconstant Walsh 262143 slice 15 15 mod degrees [17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18]
+lift free [0, 4, 8, 12] base 0 nonconstant Walsh 262143 slice 15 15 mod degrees [17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18]
+Gray n=18 bij=True cycles=1 max=262144 H=True degree=18 loops=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] inputs(hex)=3fffe,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff,3ffff
+rank free [0] base 131072 nonconstant Walsh 18 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+lift free [0] base 0 nonconstant Walsh 262143 slice 1 1 mod degrees [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]

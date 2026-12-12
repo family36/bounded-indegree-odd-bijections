@@ -1,0 +1,15 @@
+ring n=2 bij=True cycles=3 longest=2 odd=True Hamiltonian=False degree=2 loops=2
+ring n=4 bij=False cycles=0 longest=0 odd=False Hamiltonian=False degree=4 loops=4
+ring n=6 bij=True cycles=31 longest=6 odd=True Hamiltonian=False degree=4 loops=6
+post n=6 bij=True cycles=1 longest=64 odd=True Hamiltonian=True degree=4 loops=4
+essential inputs [[0, 1, 2, 3], [0, 1, 4, 5], [2, 3, 4, 5], [0, 1, 4, 5], [2, 3, 4, 5], [0, 1, 2, 3]]
+ring n=8 bij=False cycles=0 longest=0 odd=False Hamiltonian=False degree=4 loops=8
+ring n=10 bij=True cycles=309 longest=40 odd=True Hamiltonian=False degree=4 loops=10
+post n=10 bij=True cycles=1 longest=1024 odd=True Hamiltonian=True degree=4 loops=3
+essential inputs [[0, 1, 2, 3], [6, 7, 8, 9], [0, 1, 8, 9], [4, 5, 6, 7], [6, 7, 8, 9], [4, 5, 6, 7], [2, 3, 4, 5], [0, 1, 2, 3], [2, 3, 4, 5], [0, 1, 8, 9]]
+ring n=12 bij=False cycles=0 longest=0 odd=False Hamiltonian=False degree=4 loops=12
+ring n=14 bij=True cycles=3743 longest=182 odd=True Hamiltonian=False degree=4 loops=14
+post n=14 bij=True cycles=1 longest=16384 odd=True Hamiltonian=True degree=4 loops=3
+essential inputs [[6, 7, 8, 9], [0, 1, 12, 13], [4, 5, 6, 7], [10, 11, 12, 13], [0, 1, 12, 13], [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [10, 11, 12, 13], [6, 7, 8, 9], [2, 3, 4, 5], [0, 1, 2, 3], [2, 3, 4, 5], [8, 9, 10, 11]]
+ring n=16 bij=False cycles=0 longest=0 odd=False Hamiltonian=False degree=4 loops=16
+ring n=18 bij=True cycles=50743 longest=18 odd=True Hamiltonian=False degree=4 loops=18

@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\dmin}{d_{\min}}
+\newcommand{\alg}{\deg_{\mathrm{alg}}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\net}{\mathcal F}
+
+\title{Odd bijections of bounded in-degree and\\ Hamiltonian Boolean automata networks}
+\author{Keita Yamamoto}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+It is known that every bijective Boolean network on $n\ge4$ bits with at most three inputs per coordinate is even. We construct an odd permutation with exactly four essential inputs per coordinate for every even $n\ge4$, and one with at most five for every odd $n\ge5$. The construction groups bits into pairs and acts linearly over $\F_3$ on each fixed set of nonzero pairs. Permuting and complementing output bits gives single cycles in every dimension from $4$ through $18$. These finite witnesses attain the lower bound of four in every even dimension in this range. For any single cycle of bounded in-degree, every integer function that advances by an odd constant modulo $2^n$ has exponentially many nonzero Walsh coefficients. We also bound the size of an autonomous clock and show that translated power changes of coordinates for a spliced multiplicative cycle always require an output reading all $n$ bits. Whether the minimum maximum in-degree of a single cycle tends to infinity remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many input bits must a coordinate read if a synchronous Boolean network is to visit every state in a single cycle? Write $\net(n,2,d)$ for the networks on $n$ bits with at most $d$ essential inputs per coordinate, counting self-loops. A network is \emph{Hamiltonian} if it consists of one cycle of length $2^n$. Let $\dmin(n,2)$ be the least $d$ for which $\net(n,2,d)$ contains such a network.
+
+Aracena et al.~\cite[Theorem~2]{abggprt2026} construct a near-Hamiltonian network of maximum in-degree at most two for every $n\ge2$ over every prime power alphabet. In the binary case it has a fixed point and a $(2^n-1)$-cycle. This permutation is even. Joining the fixed point to the cycle changes the sign, since a $2^n$-cycle is odd. Their Theorem~4 excludes affine Hamiltonian networks for $n\ge3$ and their Corollary~2 gives $\dmin(n,2)\ge3$ in these dimensions. Yamamoto~\cite{yamamoto2026} proved that every bijection in $\net(n,2,3)$ is even for $n\ge4$, giving $\dmin(n,2)\ge4$.
+
+\paragraph{Results.}
+We first determine how far the parity argument extends in even dimensions.
+
+\begin{theorem}[Odd bijections of bounded in-degree]\label{thm:odd}
+\leavevmode
+\begin{itemize}
+\item[(a)] For every even $n\ge4$ there is an odd bijection in $\net(n,2,4)$ with exactly four essential inputs at every coordinate.
+\item[(b)] For every odd $n\ge5$ there is an odd bijection in $\net(n,2,5)$.
+\end{itemize}
+\end{theorem}
+
+Thus eventual evenness fails at in-degree four. The permutations we construct for Theorem~\ref{thm:odd} preserve the positions of the zero pairs. Postcomposing with a permutation of the output bits and an XOR translation preserves sign and maximum in-degree while allowing cycles to merge.
+
+\begin{theorem}[Hamiltonian networks through $n=18$]\label{thm:finite}
+There are Hamiltonian networks of maximum in-degree $4+(n\bmod 2)$ for $4\le n\le18$. Together with the lower bound of \cite{yamamoto2026}, these finite computational witnesses give
+\[
+\begin{aligned}
+ \dmin(n,2)&=4 &&(n\in\{4,6,8,10,12,14,16,18\}),\\
+ 4\le \dmin(n,2)&\le5 &&(n\in\{7,9,11,13,15,17\}).
+\end{aligned}
+\]
+\end{theorem}
+
+For $n=5$ the sharper equality $\dmin(5,2)=4$ was already known~\cite{yamamoto2026}. Zapata-Cort\'es and Aracena~\cite[arXiv version~3, p.~7, footnote~1]{za2026} credit the loopless five-bit example to Florian Bridoux (personal communication, 2024).
+
+A single cycle encodes a counter. Put $N=2^n$. An integer-valued function $A$ on the cube is a \emph{phase of odd step $a$} if $a$ is odd and
+\begin{equation}\label{eq:phase}
+ A(F(x))-A(x)\equiv a\pmod N\qquad\text{for every }x.
+\end{equation}
+Let $h_k$ be the degree of the multilinear polynomial representing $A$ modulo $2^k$, and $K(A)$ the number of nonconstant terms with nonzero coefficients in its real Walsh expansion.
+
+\begin{theorem}[Exponential Walsh sparsity of modular orbit decoders]\label{thm:walsh}
+Let $n\ge1$ and let $F\in\net(n,2,d)$ be Hamiltonian. Every phase of odd step satisfies
+\[
+ d h_k\ge k\quad(1\le k\le n),\qquad
+ 2K(A)\ge 2^{\lceil n/(1+d(d-1))\rceil}-1 .
+\]
+\end{theorem}
+
+The bounds allow arbitrary integer lifts of the phase. They restrict how simply one can recover the position of a state in the cycle. We also give two restrictions on the construction of the cycle itself. Write $\alg(h)$ for the maximum algebraic degree of the binary coordinates of $h$.
+
+\begin{proposition}[Skew-product clocks]\label{prop:clock}
+Let $F(x,y)=(H(x),G_x(y))$ be Hamiltonian in $\net(s+b,2,d)$, with $s\ge1$ clock bits $x$ and $b\ge1$ data bits $y$. If $b\ge2$, then $s\le(d-2)b$. If $b=1$, then $d\ge s+1$.
+\end{proposition}
+
+\begin{proposition}[Spliced multiplicative cycles]\label{prop:splice}
+Let $q=2^n$, $n\ge3$, and let $\alpha$ generate $\F_q^\times$. Obtain $J$ from $L(y)=\alpha y$ by interchanging the images of $0$ and $b\ne0$. For any permutation $h$ of $\F_q$, the network $F=hJh^{-1}$ is Hamiltonian. In every binary linear basis its maximum in-degree $d$ satisfies
+\[
+ (d-1)\alg(h)\ge n-1,\qquad (d-1)\alg(h^{-1})\ge n-1 .
+\]
+For $h(y)=(y+a)^k$ with $a\in\F_q$, $1\le k\le q-2$ and $\gcd(k,q-1)=1$, one has $d=n$.
+\end{proposition}
+
+\paragraph{The conjectures.}
+Aracena et al.~\cite[Sections~5.3--5.4]{abggprt2026} discuss the Aracena--Zapata conjecture that $\dmin(n,2)\ge\alpha n$ for some $\alpha>0$ and its weak form that $\dmin(n,2)\to\infty$. Their Theorem~5 gives an even number of cycles for a bijection with $n\ge3$ and $d<n$ if deleting one vertex makes the interaction graph acyclic. This includes feedback shift registers. The proposed extension of that parity conclusion to all bijections with $d<n$ already fails for Bridoux's example. Their Theorem~6 gives $d\ge\log_2 n$ for Gray codes, where successive states differ in one bit. Neither conjectured growth bound follows from parity alone, and the finite upper bounds of Theorem~\ref{thm:finite} leave both conjectures open.
+
+\paragraph{Local rules and periodic configurations.}
+Boyle, Lind and Rudolph~\cite{blr1988} study the action of shift automorphisms on periodic points, including the sign and gyration invariants. For $n=2m$ with $m$ odd, our map $R_w$ with all weights $+1$ acts on configurations of spatial period dividing $m$ by a four-symbol radius-one rule. The same uniform rule has collisions at even periods, so it does not define an automorphism of the full shift. The contribution here is an explicit binary in-degree bound of four for every even $n\ge4$, with one twisted boundary edge for even $m$. For the weights \eqref{eq:weights} with $m\ge2$, every coordinate of the inverse reads all $n$ bits (Corollary~\ref{cor:inverse}). Shiraishi and Takesue~\cite{shiraishi2025} establish complete ergodicity for families of boundary-driven reversible cellular automata on three and five symbols. The bare four-symbol ring preserves the zero pattern and is never Hamiltonian, so it gives no counterexample to the question raised in Section~8 (first bullet) of \cite{shiraishi2025} concerning even alphabets.
+
+\paragraph{Gates, probes and decoders.}
+In the reversible circuit model~\cite{toffoli1980,bks2016}, a gate on $r<n$ wires acts on $2^{n-r}$ disjoint copies of its state space. Hence without auxiliary wires a sequence of such gates is even. Our coordinates are evaluated simultaneously on the original input. Raskin~\cite{raskin2017} uses parity to show that implementing an odd permutation in the bit-probe model requires reading at least half the bits in the worst case. For the weights \eqref{eq:weights} with $m\ge2$, each output of $R_w$ reads four bits, while evaluating the whole rule reads all $n$ bits. Thus there is no conflict with the decision-tree bound. Chakraborty et al.~\cite{cdks2018} study the read and write complexity of quasi-Gray codes. Theorem~\ref{thm:walsh} gives a counterpart on the decoder side, measuring the Walsh sparsity of the integer recovered from a state.
+
+Even a full-period counter can have maximum in-degree $n$. For instance, in the standard binary encoding, adding an odd constant modulo $2^n$ toggles the high bit according to its constant addend bit and the carry from the lower $n-1$ bits. The carry has odd weight, equal to the residue of the addend modulo $2^{n-1}$ for $n\ge2$. It therefore uses every lower bit, since omitting a bit would give even weight.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $[n]=\{0,\ldots,n-1\}$ and identify $x\in\F_2^n$ with $\sum_{i\in[n]}2^i x_i$. We use $\oplus$ for bitwise XOR. For $F=(f_i)_{i\in[n]}:\F_2^n\to\F_2^n$ put
+\[
+ S_i=\{j\in[n]:f_i(x)\ne f_i(x\oplus e_j)\text{ for some }x\},
+ \qquad d(F)=\max_{i\in[n]}|S_i|.
+\]
+The interaction graph has an arc $j\to i$ exactly when $j\in S_i$, including $i\to i$ when $i\in S_i$. Thus $F\in\net(n,2,d)$ means $d(F)\le d$. We call $S_i$ the support of row $i$. A permutation with $c$ cycles has sign $(-1)^{2^n-c}$, by factoring each cycle into transpositions.
+
+\begin{lemma}\label{lem:sign}
+For $n\ge3$, permuting output bits and XORing a constant word preserve the sign of a permutation and its maximum in-degree.
+\end{lemma}
+\begin{proof}
+A bit interchange exchanges $2^{n-2}$ pairs of states, and a bit flip exchanges $2^{n-1}$. These numbers are even. The operations only reorder the supports of the rows.
+\end{proof}
+
+The algebraic normal form of a Boolean function is its unique multilinear representative over $\F_2$. More generally, for a function $g$ on the cube with values in a commutative ring, the coefficient of $\prod_{i\in S}x_i$ is
+\begin{equation}\label{eq:mobius}
+ c_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}g(\ind_T),
+\end{equation}
+where $\ind_T$ is the vector with support $T$. Indeed evaluation at $\ind_U$ gives $\sum_{S\subseteq U}c_S=g(\ind_U)$ by cancellation, and these equations determine the coefficients in increasing order of $|U|$. Write $\alg$ for degree over $\F_2$. Substitution and reduction by $x_i^2=x_i$ give $\alg(g\circ h)\le\alg(g)\alg(h)$, also for vector functions by taking maxima.
+
+\begin{lemma}\label{lem:balanced}
+If $F\in\net(n,2,d)$ is bijective and $d\ge2$, then $\alg(F)\le d-1$.
+\end{lemma}
+\begin{proof}
+Each output takes the value one on exactly half the cube and remains balanced on its essential inputs. On $r\ge2$ such inputs the coefficient of the full monomial is the weight $2^{r-1}$ modulo two by \eqref{eq:mobius}, hence zero. A row with one input has degree one.
+\end{proof}
+
+\section{Weighted \texorpdfstring{$\F_3$}{F3}-ring odd bijections}\label{sec:ring}
+
+Group $2m$ bits into symbols $a_i=x_{2i}+2x_{2i+1}$, with indices modulo $m$. Keep $0$ separate and identify $1,2,3$ with $0,1,2$ in $\F_3$, respectively. Put
+\[
+ t(0)=t(1)=0,\quad t(2)=1,\quad t(3)=2 .
+\]
+For $w\in\F_3^m$ define
+\begin{equation}\label{eq:ring}
+ R_w(a)_i=
+ \begin{cases}
+  0 & a_i=0,\\
+  1+\big((a_i-1+w_i t(a_{i+1}))\bmod 3\big)&a_i\ne0 .
+ \end{cases}
+\end{equation}
+The outer addition converts a residue back to a symbol. At index $a_i+4a_{i+1}$, starting at zero, the tables for weights $1$ and $-1$ are respectively
+\[
+ \mathtt{0123012302310312},\qquad \mathtt{0123012303120231}.
+\]
+
+\begin{lemma}\label{lem:trit}
+The sign of $M\in\mathrm{GL}_k(\F_3)$ acting on the set $\F_3^k$ is its determinant under the identification $1\mapsto+1$, $2\mapsto-1$.
+\end{lemma}
+\begin{proof}
+Adding a multiple of one coordinate to another has order dividing three and is even. Negating a coordinate exchanges $3^{k-1}$ pairs. Interchanging two coordinates exchanges three pairs for each of $3^{k-2}$ settings of the others. The signs agree with the determinants on these generators, which suffice by row reduction. For $k=0$ both sides are one.
+\end{proof}
+
+\begin{proposition}\label{prop:ring}
+For $m\ge1$ put $D=1-(-1)^m\prod_i w_i$ in $\F_3$. The map $R_w$ is singular for $D=0$, even for $D=1$ and odd for $D=2$. If $m\ge2$ and $w_i\ne0$, each bit of output cell $i$ depends on exactly the four bits of cells $i,i+1$.
+\end{proposition}
+\begin{proof}
+Partition the cube by $S=\{i:a_i\ne0\}$. Each part maps into itself. In the coordinates $u_i=a_i-1$ for $i\in S$, the restriction adds $w_i u_{i+1}$ to $u_i$ when $i+1\in S$ and otherwise leaves $u_i$ unchanged. For proper $S$, cutting at a missing cell orders the surviving cells along a path. The matrix is upper triangular with diagonal one.
+
+On full support the matrix is $I+W$, where $(Wu)_i=w_i u_{i+1}$. For $m\ge2$ the determinant expansion has only the diagonal and the cyclic shift as possible terms. Choosing a shift entry precludes a diagonal entry in the next row, forcing the shift throughout. The determinant is $1+(-1)^{m-1}\prod_i w_i=D$. For $m=1$ it is $1+w_0=D$. Thus $D=0$ gives a collision. Otherwise all parts are permuted and Lemma~\ref{lem:trit} gives positive sign on every proper part. The full part supplies the asserted sign.
+
+For nonzero $w_i$ the three possible tables on the current symbol, in order of rotation by $0,1,2$, are $\mathtt{0123}$, $\mathtt{0231}$ and $\mathtt{0312}$. With successor $1$ the rule copies the two bits. In the second table the low output changes between inputs $0,2$ and the high output between $0,1$. Thus each output also uses the other current bit. The three low-bit columns are pairwise distinct, as are the three high-bit columns. Flipping the successor's high bit from symbol $0$ to $2$ exchanges the identity for a nontrivial rotation. Flipping its low bit from $2$ to $3$ interchanges the two rotations. Both successor bits are therefore essential for each output.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}(a)]
+Take $m\ge2$ and choose
+\begin{equation}\label{eq:weights}
+ w_0=\cdots=w_{m-2}=1,\qquad w_{m-1}=(-1)^{m+1}.
+\end{equation}
+Then $D=2$. Proposition~\ref{prop:ring} gives the conclusion. When $m$ is even, omitting the twist would give $D=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:inverse}
+For the choice \eqref{eq:weights}, $m\ge2$, every bit of $R_w^{-1}$ has $2m$ essential inputs.
+\end{corollary}
+\begin{proof}
+On full support, $W^m=(\prod_i w_i)I$, so
+\[
+ (I+W)^{-1}=D^{-1}\sum_{\ell=0}^{m-1}(-W)^\ell .
+\]
+In each row the $m$ summands occupy distinct columns and all their entries there are nonzero. Fix any input cell of the inverse. Changing its symbol from $2$ to $3$ flips just the low bit, and changing $1$ to $3$ flips just the high bit. Either change adds a nonzero trit to any prescribed output trit. By varying a second cell we can prescribe the starting value of that output trit. A nontrivial rotation of $1,2,3$ changes each bit somewhere, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}(b)]
+Attach an unchanged bit $z$ and replace $w_{m-1}$ in \eqref{eq:weights} by $zw_{m-1}$. The two slices $z=0,1$ have determinants on full support equal to $1,2$ respectively. By Proposition~\ref{prop:ring} their signs multiply to $-1$. Only the last cell gains an input. Both of its outputs still use four data bits when $z=1$, and switching $z$ can change either output by enabling a rotation. Thus the maximum in-degree is five.
+\end{proof}
+
+More generally one may attach up to $m$ unchanged controls, each enabling a different edge. Exactly the all-ones control word gives odd sign. In all cases every set of nonzero cells is invariant, giving at least $2^m$ cycles before any output changes.
+
+\section{Hamiltonian networks in dimensions \texorpdfstring{$4$ through $18$}{4 through 18}}\label{sec:finite}
+
+Write $B_n$ for \eqref{eq:ring} with \eqref{eq:weights} on $m=\lfloor n/2\rfloor$ pairs, using bit $2m$ as the unchanged control of the last edge when $n$ is odd. For a permutation $p=(p_0,\ldots,p_{n-1})$ of $[n]$ and a mask $c$ with bits $c_j$, set
+\begin{equation}\label{eq:post}
+ F_n(x)_j=B_n(x)_{p_j}\oplus c_j .
+\end{equation}
+This is postcomposition. A permutation of the outputs alone would still fix zero.
+
+\paragraph{Six bits.}
+Let $a,b,c'$ be the low, middle and high two-bit cells. Use the table $\mathtt{0123012302310312}$ at indices $a+4b,b+4c',c'+4a$ to obtain symbols $u,v,w$, respectively. With subscripts $0,1$ for the low and high bits, the output in increasing order of bit index is
+\[
+ (u_1,w_0,v_0,w_1,1\oplus v_1,u_0).
+\]
+The six supports, written as strings of indices, are
+$\mathtt{0123},\mathtt{0145},\mathtt{2345},\mathtt{0145},\mathtt{2345},\mathtt{0123}$.
+The self-loops occur at $0,1,2,4$. Reading the orbit across successive rows gives
+\[
+\begin{array}{rrrrrrrrrrrrrrrr}
+0&16&18&25&3&49&58&55&45&61&43&38&11&32&24&2\\
+17&50&19&59&60&10&33&56&30&44&28&6&21&54&7&53\\
+46&62&34&27&42&47&23&63&9&1&48&26&41&13&37&40\\
+12&4&20&22&29&39&35&51&57&31&15&5&52&14&36&8
+\end{array}
+\]
+The last state maps to zero. Each integer from $0$ to $63$ occurs once.
+
+\begin{table}[ht]
+\centering
+\caption{Hamiltonian witnesses for \eqref{eq:post}. The mask $c$ is decimal. The third column counts the cycles of $B_n$. The final cycle length, maximum in-degree and self-loop count refer to $F_n$. The last column lists $p$ in output order.}\label{tab:witness}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$n$ & $c$ & Base cycles & Final cycle & Degree & Self-loops & $p$\\
+\midrule
+4 & 9 & 9 & 16 & 4 & 4 & $0,2,3,1$\\
+5 & 6 & 21 & 32 & 5 & 3 & $0,3,2,4,1$\\
+6 & 16 & 31 & 64 & 4 & 4 & $1,4,2,5,3,0$\\
+7 & 59 & 71 & 128 & 5 & 4 & $3,4,0,6,2,1,5$\\
+8 & 195 & 107 & 256 & 4 & 3 & $3,4,0,6,2,7,1,5$\\
+9 & 248 & 231 & 512 & 5 & 3 & $3,4,0,6,2,8,1,7,5$\\
+10 & 515 & 309 & 1024 & 4 & 3 & $1,7,9,5,6,4,2,0,3,8$\\
+11 & 535 & 717 & 2048 & 5 & 4 & $9,4,1,3,6,0,8,2,10,7,5$\\
+12 & 1659 & 1071 & 4096 & 4 & 4 & $10,4,1,3,6,0,8,2,11,9,7,5$\\
+13 & 3849 & 2455 & 8192 & 5 & 4 & $11,8,12,5,3,1,2,0,4,7,6,10,9$\\
+14 & 5781 & 3743 & 16384 & 4 & 3 & $7,13,5,11,12,1,4,9,10,6,2,0,3,8$\\
+15 & 30720 & 8535 & 32768 & 5 & 5 & $10,13,4,14,7,3,5,0,8,12,2,6,11,1,9$\\
+16 & 62719 & 13651 & 65536 & 4 & 4 & $13,6,9,12,3,7,15,4,1,2,11,14,5,10,0,8$\\
+17 & 87522 & 30475 & 131072 & 5 & 3 & $7,9,16,2,5,14,8,1,0,11,13,3,15,10,6,4,12$\\
+18 & 238906 & 50743 & 262144 & 4 & 4 & $15,8,0,7,6,9,1,17,16,10,14,2,11,13,12,4,5,3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For each row of Table~\ref{tab:witness}, evaluate \eqref{eq:post} on the integers from $0$ to $2^n-1$. The following finite test suffices. Start with $x=0$ and an empty set. Repeat $2^n$ times, checking that $x$ is absent, inserting $x$, and replacing $x$ by $F_n(x)$. Finally check $x=0$. All fifteen rows pass. Section~\ref{sec:repro} describes the full cycle and input checks. Proposition~\ref{prop:ring}, the control construction and Lemma~\ref{lem:sign} give the stated degrees. The lower bounds follow from \cite{yamamoto2026}.
+\end{proof}
+
+\begin{remark}[Odd dimensions]
+One can try to replace the controlled pair by a terminal block of odd size coupled to $k\ge2$ ordinary pairs, with closing coupling sign $(-1)^{k-1}$. In the tested template, the block sends a trit determined by two local bits to the last ordinary pair, and the first ordinary pair selects a permutation of the block, yielding an inverse-response parity filter. With three block bits and signal $t$ on the low pair, no choice passed the sign and four-input tests. Two restricted five-bit families were also tested, with three or two selector-dependent outputs (the latter relaxing selector $00$). In the two-selector family, the $600$ settings gave $55{,}296$ partitions compatible with odd sign before completion, counted over settings; none allowed the eight classes to be distinguished by three selector-independent bits each reading at most four local inputs. These finite exclusions concern only the tested terminal rules. Whether every odd dimension $n\ge7$ admits an odd bijection of maximum in-degree four remains open.
+\end{remark}
+
+\section{Walsh complexity of modular orbit decoders}\label{sec:walsh}
+
+If $F$ is Hamiltonian, choose an origin $x_*$ and define the rank $r(F^t(x_*))=t$ for $0\le t<N$. Every phase in \eqref{eq:phase} is congruent to $ar+A(x_*)$ modulo $N$. Conversely, summing \eqref{eq:phase} over any cycle of length $\ell$ gives $N\mid a\ell$, hence $N\mid\ell$. Since a finite map always has a cycle, the phase condition forces Hamiltonicity.
+
+\subsection{Degree at each precision}
+
+\begin{proof}[Proof of the first inequality of Theorem~\ref{thm:walsh}]
+Fix $1\le k\le n$. Lift the coefficients of the multilinear representative of $A$ modulo $2^k$ to an integer polynomial $B$ of degree $h_k$, lifting zeros to zero. By \eqref{eq:mobius}, each $f_i$ has an integer polynomial of degree at most $d$, using only the variables in $S_i$. After multilinear reduction the polynomial
+\[
+ P=B\circ F-B-a
+\]
+has degree at most $d h_k$. Its values are divisible by $2^k$, so \eqref{eq:mobius} gives the same divisibility for every coefficient. The integer polynomial $P/2^k$ satisfies
+\[
+ \sum_{x\in\F_2^n}\frac{P(x)}{2^k}=-a2^{n-k}
+\]
+because $F$ permutes the cube. A monomial of degree $j$ sums to $2^{n-j}$. If $d h_k<k$, the left side would be divisible by $2^{n-k+1}$, contrary to the oddness of $a$.
+\end{proof}
+
+In particular, if a sum of integer tables, each using at most $h$ input bits, gives a phase modulo $N$, then $dh\ge n$. The tables may overlap arbitrarily.
+
+\begin{proposition}\label{prop:bits}
+For $d\ge2$, let $r_j$ be bit $j$ of the step-one rank, starting at bit zero. Then
+\[
+ (d-1)\deg_{\F_2}r_j\ge j\qquad(1\le j<n).
+\]
+\end{proposition}
+\begin{proof}
+The Boolean function $g=r_j\circ F+r_j$ is one exactly when the low $j$ bits of $r$ are all one. This includes the return from $N-1$ to zero. Hence $\wt(g)=2^{n-j}$. A nonzero Boolean polynomial of degree $u$ has weight at least $2^{n-u}$. Indeed, fix all variables outside a monomial of degree $u$. Its coefficient remains one for every such assignment, giving at least one nonzero value per assignment. Thus $\alg(g)\ge j$. By Lemma~\ref{lem:balanced} and substitution, $\alg(g)\le(d-1)\alg(r_j)$.
+\end{proof}
+
+\subsection{Walsh support on a face}
+
+For $S\subseteq[n]$ put $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$. These characters form an orthogonal basis of the real functions on the cube, since flipping a bit in the symmetric difference cancels the inner product for distinct subsets. Thus
+\[
+ A=\sum_{S\subseteq[n]}\widehat A(S)\chi_S,\qquad
+ \widehat A(S)=2^{-n}\sum_x A(x)\chi_S(x),\qquad
+ K(A)=|\{S\ne\varnothing:\widehat A(S)\ne0\}|.
+\]
+
+\begin{lemma}\label{lem:face}
+Suppose $I\subseteq[n]$ meets every $S_i$ in at most one element. Then $2K(A)\ge 2^{|I|}-1$ for every phase of odd step.
+\end{lemma}
+\begin{proof}
+Partition the cube into faces by fixing all inputs outside $I$. On each face every output is constant, a free bit, or its complement. Both the inclusion of the face and its composition with $F$ are therefore affine in the free variables over $\F_2$.
+
+The integer carry
+\[
+ C(x)=\frac{A(F(x))-A(x)-a}{N}
+\]
+has sum $-a$ on the cube. Choose a face $Q$ on which its sum is odd. For each $T\subseteq I$, the unnormalized sum $\sum_{x\in Q} C(x)\chi_T(x)$ is odd as well, since the signs are all one modulo two. Consequently every nonconstant character of $Q$ occurs in the restriction of $A\circ F-A=NC+a$. Pullback along either affine map takes each Walsh character to a signed character, possibly constant. Thus $A\circ F$ and $A$ each contribute at most $K(A)$ nonconstant characters on $Q$. Their union must contain all $2^{|I|}-1$.
+\end{proof}
+
+\begin{proof}[Proof of the second inequality of Theorem~\ref{thm:walsh}]
+Join two input indices by an edge if they occur together in some $S_i$. This graph has at most $n\binom d2$ edges. In a uniformly random ordering take the vertices preceding all their neighbors. They form an independent set, and a vertex of degree $\delta_v$ is chosen with probability $1/(1+\delta_v)$. By Cauchy--Schwarz the expected size is
+\[
+ \sum_v\frac{1}{1+\delta_v}
+ \ge\frac{n^2}{n+\sum_v\delta_v}
+ \ge\frac{n}{1+d(d-1)} .
+\]
+Some independent set has at least the ceiling of this last quantity. Apply Lemma~\ref{lem:face}.
+\end{proof}
+
+For fixed $d$ this rules out expressing a phase as the sum of polynomially many functions of a bounded number of arbitrary parities. Indeed, a function of $h$ parities expands into at most $2^h$ characters by expanding on its $h$ arguments and pulling back. Since the decoder may use exponentially many terms, this argument alone gives no divergent lower bound on $d$.
+
+\paragraph{An eighteen-bit comparison.}
+If $A\bmod 2$ has degree $h>0$, choose a monomial of degree $h$ with odd integer coefficient and set all other variables to zero. By \eqref{eq:mobius} the sum of $A$ on that face is odd. As in Lemma~\ref{lem:face}, all its Walsh sums are odd, giving $K(A)\ge2^h-1$. All odd-step phases have the same parity up to a constant, since each toggles at every step.
+
+For $F_{18}$ in Table~\ref{tab:witness}, the phase parity has degree $17$. Thus every lift has at least $131{,}071$ nonconstant terms. With origin zero the ordinary rank has all $262{,}143$ nonconstant terms. For comparison, encode $t$ by the reflected Gray word $t\oplus\lfloor t/2\rfloor$ and use the cyclic successor in this order. Each binary digit of $t$ is the parity of the Gray bits from that position through the high bit, so the rank has exactly $18$ nonconstant terms. The two updates have maximum in-degrees $4$ and $18$, respectively.
+
+\section{Obstructions for skew-product and finite-field constructions}\label{sec:obstructions}
+
+\subsection{An autonomous clock}
+
+\begin{proof}[Proof of Proposition~\ref{prop:clock}]
+The standard first-return argument gives the sign condition we need. Projection of the full cycle onto the clock shows that $H$ is a single cycle. Each $G_x$ is injective, hence a permutation. Starting at any fixed clock word, the first return to its fiber is the composition $M$ of all $G_x$ in clock order. A cycle of length $\ell$ of $M$ gives a cycle of length $2^s\ell$ of $F$, by following successive visits to the fiber. Thus $M$ is a $2^b$-cycle and
+\[
+ \prod_{x\in\F_2^s}\sgn(G_x)=\sgn(M)=-1.
+\]
+
+Suppose $b\ge2$. Each data output is balanced in $y$ for every fixed $x$. A row with at most one essential data input over the whole domain therefore has the form $y_j\oplus c(x)$ for a fixed $j$. Replace each such row by $y_j$. At any fixed $x$ this only complements outputs, preserving the sign on the data cube since a complement exchanges $2^{b-1}$ pairs. If a clock bit were absent from all remaining rows, the normalized permutations for words differing only in that bit would coincide. Their signs would multiply to $+1$ over all words, a contradiction. Each clock bit must therefore occur in a row with at least two data inputs. There are at most $b$ such rows, each with room for at most $d-2$ clock bits.
+
+If $b=1$, the sole data output is $y\oplus c(x)$ and the product of signs is $(-1)^{\wt(c)}$. Odd weight forces dependence on every clock bit, so this row uses $s+1$ inputs.
+\end{proof}
+
+\subsection{Inserting zero into a multiplicative cycle}
+
+Joining a fixed point to a cycle is a standard construction. Here multiplication by $\alpha$ gives the near-Hamiltonian dynamics of \cite[Theorem~2]{abggprt2026}. The issue is the number of essential inputs after a change of coordinates. Gravel, Panario and Thomson~\cite{gpt2019} study unicyclic strong permutations with high algebraic degree in every component. For the relation between the algebraic degree of a composition and that of an inverse permutation see Boura and Canteaut~\cite{bc2013}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:splice}]
+The splice replaces $b\mapsto\alpha b$ by $b\mapsto0\mapsto\alpha b$, giving a single cycle. Conjugation preserves it. Fix any binary linear basis. We have $d\ge2$, since a bijection of in-degree at most one permutes and complements bits and is even by Lemma~\ref{lem:sign}.
+
+For a general chart $h$ the two identities
+\begin{align*}
+ F\circ h+h\circ L
+   &=(h(0)+h(\alpha b))\ind_{\{0,b\}},\\
+ h^{-1}\circ F+L\circ h^{-1}
+   &=\alpha b\,\ind_{\{h(0),h(b)\}}
+\end{align*}
+follow by comparing the two changed images. Both vector coefficients are nonzero. The indicator of two distinct points has algebraic degree $n-1$. Indeed, an invertible affine change sends the points to $0,e_0$ and preserves degree by substitution in both directions. The indicator then equals $\prod_{i=1}^{n-1}(1+x_i)$. Since $L$ is linear, Lemma~\ref{lem:balanced} and submultiplicativity bound the two left sides by $(d-1)\alg(h)$ and $(d-1)\alg(h^{-1})$, respectively.
+
+Now let $h(y)=(y+a)^k$. Coprimality makes $h$ a permutation. Before the splice, substitution of $z=y+a$ gives the field moment
+\[
+ \sum_{y\in\F_q} h(y)h(Ly)
+ =\sum_{z\in\F_q}z^k\big(\alpha z+(1+\alpha)a\big)^k=0 .
+\]
+To see the vanishing, for $e>0$ multiplication by $\alpha$ shows that $\sum_z z^e=0$ unless $q-1$ divides $e$. The exponents range from $k$ to $2k<2(q-1)$, so only $q-1$ can contribute. Its coefficient contains $\binom{k}{q-1-k}$. In characteristic two,
+\[
+ (1+X)^k=\prod_{i:\,k_i=1}(1+X^{2^i}),
+\]
+where $k_i$ are the binary digits. The positive integer $q-1-k$ has the complementary $n$ digits to $k$, so the coefficient vanishes.
+
+Exchanging the two images now gives
+\[
+ \sum_{x\in\F_q}xF(x)
+ =\sum_y h(y)h(Jy)
+ =(h(0)+h(b))(h(0)+h(\alpha b))\ne0 .
+\]
+For basis elements $\beta_i$, expand the left side as
+$\sum_{i,j}\beta_i\beta_j\sum_x x_i f_j(x)$. Some binary sum $\sum_x x_i f_j(x)$ must be odd. If $f_j$ omits a bit other than $i$, flipping it pairs equal summands. If $f_j$ omits $i$, balancedness gives $2^{n-2}$ ones on the slice $x_i=1$, also even for $n\ge3$. Hence $f_j$ uses all $n$ bits.
+\end{proof}
+
+\begin{remark}[Short orbits in a restricted family]\label{rem:period}
+Reverse the direction of the ring and let $\sigma=(1\,2\,3)$ fix $0$. Choose permutations $p,b$ of the four symbols. With $u=t(a_{i-1})$, an ordinary site outputs $p(\sigma^u a_i)$ and site zero outputs $b(\sigma^{(-1)^{m+1}u}a_0)$. For $506$ of the $576$ pairs $(p,b)$, finite certificates give an orbit of period at most eight for every $m\ge33$.
+
+For a return time $T\le8$, use trit words of length $T$ as vertices. An ordinary edge $u\to v$ means that some cell history satisfies
+\[
+ c_T=c_0,\qquad t(c_j)=v_j,\qquad c_{j+1}=p(\sigma^{u_j}c_j)
+ \quad(0\le j<T).
+\]
+A boundary edge uses the rule at zero. A closed walk with one boundary edge and $m-1$ ordinary edges gives a returning configuration, since the output signal of each history is the next history's input at every time. Each certificate gives a base walk of length $m_0\le33$ (including one-cell seed walks extended to $m\ge2$) and a closed walk of length twelve in ordinary edges based at one of its vertices. Inserting copies of this length-twelve walk preserves the boundary sign and realizes every length $m_0+12\ell$ with $\ell\ge0$ and $m_0+12\ell\ge2$. The checker verifies $6{,}532$ distinct triples of rule pair and residue modulo twelve. Exactly $506$ pairs cover all twelve residues, proving the assertion since $8<4^m$. The other $70$ pairs are not excluded by this test for all such lengths.
+\end{remark}
+
+\section{Computational reproducibility and formal verification}\label{sec:repro}
+
+\subsection{Finite checks}
+
+The witness checker uses the four-symbol tables in Section~\ref{sec:ring} independently of the modular arithmetic used in the search. It checks range and image cardinality, then traces cycles from unvisited states until every state has been visited. For each input $j$ it takes the bitwise OR of $F(x)\oplus F(x\oplus e_j)$ over all $x$. Bit $i$ of the result is one exactly when $j\in S_i$. The checker compares the entire list of supports with the predicted list, including the diagonal.
+
+The decoder check reconstructs the ranks by traversal. On each pair of entries differing in one input bit it applies $(u,v)\mapsto(u,v-u)$ for multilinear coefficients or $(u,v)\mapsto(u+v,u-v)$ for unnormalized Walsh sums, processing each input direction once. All tests use integer arithmetic. For Remark~\ref{rem:period}, the checker reads \texttt{periods.json}, tries the four initial symbols for every required edge and verifies the closed walks and length-twelve insertion walks. It also simulates the resulting configurations with zero, one and two insertions.
+
+Code, verification logs, period certificates and the Lean~4 formalization are available at \url{https://github.com/family36/bounded-indegree-odd-bijections}. The recorded environment used Python~3.13.15, NumPy~2.5.5 and Numba~0.68.1 with assertions enabled. The witness, terminal and short-orbit checkers use only the standard library. The decoder check and second replay use NumPy. The first replay also uses NumPy and Numba for the searches. From the repository root run
+\begin{verbatim}
+cd code/ring_witnesses
+python -B six.py
+python -B verify_extend.py
+python -B audit.py
+python -B replay.py
+cd ../obstructions
+python -B check_periods.py
+python -B phase.py
+python -B replay.py
+cd ../odd_terminal
+python -B verify_odd_deg4.py
+python -B audit_blocks.py
+python -B audit_fibers.py
+\end{verbatim}
+The two replay scripts compare the regenerated output with the archived logs. The second also regenerates the short-orbit certificates in memory.
+
+\subsection{Formal verification}\label{sec:lean}
+
+The formalization uses Lean~4.36.0 and Mathlib v4.36.0. The module
+\begin{center}
+\texttt{Formal.Proofs.OddBoundedAutomata}
+\end{center}
+proves the conjunction \texttt{Paper5Statement} of four general results as \texttt{main}. The definitions are those of the module \texttt{Formal.Problems.AutomataBoundedSingleCycle}. A state is a function from \texttt{Fin n} to \texttt{Bool}. The predicate \texttt{DependsOn} tests the effect of a single input flip, \texttt{inDeg} counts the essential inputs including self-loops, and \texttt{IsHamiltonian} requires an orbit covering the state space.
+
+The statements \texttt{even\_n\_deg4\_odd} and \texttt{odd\_n\_deg5\_odd} are parts (a) and (b) of Theorem~\ref{thm:odd}. The Lean construction uses weight $-1$ on each interior edge and $+1$ on the last edge. This gives the same product $(-1)^{m-1}=(-1)^{m+1}$ as \eqref{eq:weights}. The proof computes the sign by eliminating cells successively.
+
+The statement \texttt{skew\_product\_clock\_bound} gives Proposition~\ref{prop:clock} for $b,d\ge2$ with the first $s$ coordinates autonomous. The statement \texttt{walsh\_sparsity\_lower\_bound} gives the second inequality of Theorem~\ref{thm:walsh} in the equivalent form
+\[
+ \exists s\in\mathbb N,\qquad n\le s(1+d(d-1)),\qquad 2^s-1\le2K(A).
+\]
+Here $K$ counts nonempty subsets with nonzero integer Walsh sum. The general statements do not depend on the finite searches. The six-bit witness of Section~\ref{sec:finite} is treated separately in \texttt{even\_n\_deg4\_odd\_ham\_6}.
+
+The eight modules under \texttt{Formal.Proofs.ABSC2} and the main module contain $1{,}089$ lines in total, including comments and blank lines (together with the earlier problem definitions and sign helpers from \texttt{ABSC.Basic}). From the repository's \texttt{lean} directory the build command is
+\begin{verbatim}
+lake build Formal.Proofs.OddBoundedAutomata
+\end{verbatim}
+After the build, the axiom checks are
+\begin{verbatim}
+import Formal.Proofs.OddBoundedAutomata
+#print axioms Formal.Proofs.OddBoundedAutomata.main
+#print axioms Formal.Proofs.OddBoundedAutomata.even_n_deg4_odd_ham_6
+\end{verbatim}
+Both report exactly the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section{Open problems and use of AI tools}\label{sec:open}
+
+\subsection{Open problems}
+
+Does $\dmin(n,2)$ tend to infinity, as predicted by the weak Aracena--Zapata conjecture? Theorem~\ref{thm:odd} shows why a proof must distinguish a single cycle from other odd permutations. Theorem~\ref{thm:walsh} constrains the decoder, whose complexity is unrestricted in the conjecture.
+
+Does every odd $n\ge7$ admit an odd bijection of maximum in-degree four? In Section~\ref{sec:ring} only the two outputs of the controlled cell use a fifth input.
+
+Is $\dmin(n,2)=4$ for every even $n\ge4$? Finding $p,c$ in \eqref{eq:post} with first return time $2^n$ at zero for infinitely many even $n$ would already disprove the weak conjecture.
+
+\subsection{Use of AI tools}\label{sec:ai}
+
+AI agents surveyed the literature, searched for constructions, drafted the proofs, wrote the verification programs and Lean~4 formalization, and prepared the manuscript. Independent AI verifier agents working in isolated contexts also audited the proofs, Lean statements, computations, literature novelty, and manuscript. The tools were Antigravity (Gemini), OpenAI Codex CLI~v0.177.3 with \texttt{gpt-6.3-astra}, and Claude Code with Claude Opus~5.5.
+
+The human author did not verify the proofs or computations line by line. The author reviewed the work through Japanese explanations written by the agents and takes responsibility for the content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,80 @@
+{
+  "title": "Odd bijections of bounded in-degree and Hamiltonian Boolean automata networks",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Yamamoto, Keita"
+    }
+  ],
+  "description": "<p>Every bijective Boolean automata network on {0,1}<sup>n</sup> (n &ge; 4) of maximum in-degree at most 3 is even, giving d<sub>min</sub>(n,2) &ge; 4. We prove that eventual evenness fails at degree 4: every even dimension n &ge; 4 admits an explicit odd bijection of exact in-degree 4 (via a weighted F<sub>3</sub>-ring on 2-bit cells), and every odd n &ge; 5 admits one of in-degree 5. Post-composing with bit permutations and XORs yields verified single 2<sup>n</sup>-cycle networks for all 4 &le; n &le; 18, establishing d<sub>min</sub>(n,2) = 4 for n = 4, 6, 8, 10, 12, 14, 16, 18 and 4 &le; d<sub>min</sub>(n,2) &le; 5 for odd 7 &le; n &le; 17. We also prove an exponential Walsh sparsity lower bound for any modular orbit decoder at fixed in-degree, together with skew-product clock and spliced finite-field power-chart obstructions.</p><p>This release contains the manuscript (not peer reviewed), standalone Python verification scripts, 6,532 short-orbit certificates, and a Lean 4.36.0 / Mathlib v4.36.0 formalization of the four main general-n theorems and the 6-bit Hamiltonian witness (1,089 new lines, zero sorry, zero native_decide, standard axioms only). Code and Lean files: MIT License; documents and data: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Boolean networks",
+    "automata networks",
+    "interaction graphs",
+    "bounded in-degree",
+    "odd permutations",
+    "Hamiltonian cycles",
+    "Walsh spectrum",
+    "Lean 4",
+    "finite dynamical systems"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25111352",
+      "relation": "continues",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1007/s11047-026-10064-x",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "arXiv:2511.11174",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1016/j.jcss.2026.103851",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "arXiv:2501.03175",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1988-0927684-2",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ICALP.2017.88",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ESA.2018.12",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1007/s10955-025-03529-3",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    }
+  ],
+  "version": "1.0.0"
+}
