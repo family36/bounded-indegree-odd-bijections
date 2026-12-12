@@ -1,6 +1,8 @@
 # Odd bijections of bounded in-degree and Hamiltonian Boolean automata networks
 
-**Author** Keita Yamamoto
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25123105.svg)](https://doi.org/10.5281/zenodo.25123105)
+
+**Author** Keita Yamamoto · **DOI** [10.5281/zenodo.25123105](https://doi.org/10.5281/zenodo.25123105)
 
 Read the [paper](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
 

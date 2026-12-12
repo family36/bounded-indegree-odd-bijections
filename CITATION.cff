@@ -4,8 +4,9 @@ title: "Odd bijections of bounded in-degree and Hamiltonian Boolean automata net
 authors:
   - family-names: Yamamoto
     given-names: Keita
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-12"
+doi: "10.5281/zenodo.25123105"
 repository-code: "https://github.com/family36/bounded-indegree-odd-bijections"
 license: [MIT, CC-BY-4.0]
 keywords:
